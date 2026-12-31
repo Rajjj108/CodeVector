@@ -2,10 +2,6 @@
  * baseExecutor.js — Shared command runner using spawn (not exec)
  * Safer: no shell, timeout 2000ms, maxBuffer 1 MB, SIGKILL on timeout
  */
-import { executeJs }     from "./executeJs.js";
-import { executePython } from "./executePython.js";
-import { executeCpp }    from "./executeCpp.js";
-import { executeJava }   from "./executeJava.js";
 import { spawn }         from "child_process";
 
 /* ===================================== */
@@ -57,27 +53,4 @@ export const runCommand = (command, input = "") => {
       settle({ error: "Time Limit Exceeded (2000ms)" });
     }, TIMEOUT);
   });
-};
-
-/* ===================================== */
-/*         LANGUAGE ROUTER               */
-/* ===================================== */
-
-export const executeCode = async ({ code, language, input }) => {
-  switch (language) {
-    case "javascript":
-      return executeJs(code, input);
-
-    case "python":
-      return executePython(code, input);
-
-    case "cpp":
-      return executeCpp(code, input);
-
-    case "java":
-      return executeJava(code, input);
-
-    default:
-      throw new Error("Unsupported language");
-  }
 };

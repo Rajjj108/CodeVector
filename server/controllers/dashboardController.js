@@ -1,6 +1,5 @@
 import User         from "../models/User.js";
 import UserProgress from "../models/UserProgress.js";
-import Heatmap      from "../models/Heatmap.js";
 import Submission   from "../models/Submission.js";
 import fs           from "fs";
 import path         from "path";
@@ -15,14 +14,6 @@ let _questions = null;
 const getQuestions = () => {
   if (!_questions) _questions = JSON.parse(fs.readFileSync(QUESTIONS_PATH, "utf-8"));
   return _questions;
-};
-
-const todayStr = () => {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
 };
 
 /* ================= SUMMARY ================= */
@@ -223,56 +214,6 @@ export const getDsaData = async (req, res) => {
 
   } catch (error) {
     console.error("DSA Data Error:", error);
-    res.status(500).json({ message: "Server error" });
-  }
-};
-
-
-/* ================= INTERVIEW SECTION ================= */
-export const getInterviewData = async (req, res) => {
-  try {
-    if (!req.user?._id) {
-      return res.status(401).json({
-        message: "Unauthorized",
-      });
-    }
-
-    const userId = req.user._id;
-
-    const mockCount = await UserProgress.countDocuments({
-      userId,
-      type: "interview",
-    });
-
-    res.status(200).json({
-      interviewsCompleted: mockCount,
-      upcoming: 0,
-    });
-
-  } catch (error) {
-    console.error("Interview Data Error:", error);
-    res.status(500).json({ message: "Server error" });
-  }
-};
-
-
-/* ================= MOCK TESTS ================= */
-export const getTestsData = async (req, res) => {
-  try {
-    const userId = req.user.id;
-
-    const testsTaken = await UserProgress.countDocuments({
-      userId,
-      type: "mock",
-    });
-
-    res.status(200).json({
-      testsTaken,
-      bestScore: 0,
-    });
-
-  } catch (error) {
-    console.error("Tests Data Error:", error);
     res.status(500).json({ message: "Server error" });
   }
 };

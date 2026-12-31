@@ -232,20 +232,3 @@ export const logoutUser = async (req, res) => {
     res.status(200).json({ success: true, message: "Logged out" });
   }
 };
-
-export const getTestsData = async (req, res) => {
-  try {
-    const userId = req.user._id;
-
-    const tests = await UserProgress.find({
-      userId,
-      type: "mock",
-    }).select("score createdAt");
-
-    res.status(200).json(tests);
-
-  } catch (error) {
-    console.error("Tests Data Error:", error);
-    res.status(500).json({ message: "Server error" });
-  }
-};

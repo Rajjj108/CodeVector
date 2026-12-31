@@ -14,49 +14,6 @@ const TEXT   = "#e6edf3";
 const BORDER = "rgba(117,130,145,0.9)";
 const CARDBG = "rgba(9,11,12,0.82)";
 
-/* ── Progress ring ── */
-const Ring = ({ pct, color, size = 84, stroke = 6 }) => {
-  const r    = (size - stroke) / 2;
-  const circ = 2 * Math.PI * r;
-  return (
-    <svg width={size} height={size} style={{ transform: "rotate(-90deg)", flexShrink: 0 }}>
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none"
-        stroke="rgba(255,255,255,0.07)" strokeWidth={stroke} />
-      <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={color}
-        strokeWidth={stroke} strokeDasharray={circ}
-        strokeDashoffset={circ * (1 - Math.min(pct, 1))}
-        strokeLinecap="round" style={{ transition: "stroke-dashoffset 1s ease" }} />
-    </svg>
-  );
-};
-
-/* ── Section heading ── */
-const SH = ({ children, accent = "#00e5a0" }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
-    <span style={{ fontSize: 12, color: accent, filter: `drop-shadow(0 0 6px ${accent})` }}>◎</span>
-    <p style={{ fontSize: 15, fontWeight: 700, color: TEXT, margin: 0, fontFamily: "var(--font-display)" }}>
-      {children}
-    </p>
-    <div style={{ flex: 1, height: 1, background: `linear-gradient(90deg,${accent}35,transparent)` }} />
-  </div>
-);
-
-/* ── Card ── */
-const Card = ({ children, style = {} }) => (
-  <div style={{
-    background: CARDBG, border: `1px solid ${BORDER}`,
-    borderRadius: 14, backdropFilter: "blur(12px)",
-    position: "relative", overflow: "hidden", ...style,
-  }}>
-    <div style={{
-      position: "absolute", top: 0, left: "8%", right: "8%", height: 1,
-      background: "linear-gradient(90deg,transparent,rgba(0,229,160,0.2),transparent)",
-      pointerEvents: "none",
-    }} />
-    <div style={{ position: "relative", zIndex: 1 }}>{children}</div>
-  </div>
-);
-
 /* ══════════════════════════════════════════════════════ */
 const DsaTracker = () => {
   const { isMobile, isTablet } = useIsMobile();

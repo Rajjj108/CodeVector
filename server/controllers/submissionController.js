@@ -16,15 +16,6 @@ const getQuestions = () => {
   return _questions;
 };
 
-/* ─── Today's date string "YYYY-MM-DD" ─── */
-const todayStr = () => {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, "0");
-  const day = String(d.getDate()).padStart(2, "0");
-  return `${y}-${m}-${day}`;
-};
-
 /* ═══════════════════════════════════════════════════════
    POST /api/submission/submit
    Full pipeline: judge → save → progress → stats → heatmap → streak

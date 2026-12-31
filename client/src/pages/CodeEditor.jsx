@@ -8,22 +8,9 @@ import EditorPanel from "../components/editor/EditorPanel";
 import OutputPanel from "../components/editor/OutputPanel";
 import ProblemDescription from "../components/editor/ProblemDescription";
 import LanguageSwitcher from "../components/editor/LanguageSwitcher";
-import AppBackground from "../components/AppBackground";
 import Whiteboard from "../components/editor/Whiteboard";
 import { useIsMobile } from "../hooks/useIsMobile";
 
-import { saveProgress, updateStreak } from "../services/firestoreProgress";
-import { markFocusSolved } from "../services/focusService";
-
-/* ── Decode JWT to get user email (no extra API call needed) ── */
-const getEmailFromToken = () => {
-  try {
-    const token = localStorage.getItem("token");
-    if (!token) return null;
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return payload.email || payload.sub || null;
-  } catch { return null; }
-};
 
 const fmtTime = (s) => {
   const m = Math.floor(s / 60);

@@ -13,7 +13,7 @@
 
 import fs from "fs";
 import path from "path";
-import { v4 as uuid } from "uuid";
+import { randomUUID as uuid } from "crypto";
 import { spawn } from "child_process";
 import { runCommand } from "../judge/baseExecutor.js";
 
@@ -166,6 +166,7 @@ ${userCode}
 const buildPythonHarness = (userCode, inputStr) => {
   return `
 import json, sys
+from typing import *
 
 # ── User solution ──
 ${userCode}
@@ -291,6 +292,7 @@ export const runOneCase = async (userCode, language, inputStr) => {
       const classMatch = userCode.match(/public\s+class\s+(\w+)/);
       const className  = classMatch ? classMatch[1] : "Solution";
       const dir        = TEMP_DIR;
+      ensureDir(dir);
       filePath         = path.join(dir, `${className}.java`);
       fs.writeFileSync(filePath, userCode, "utf-8");
       const compile = await spawnRun("javac", [filePath]);
