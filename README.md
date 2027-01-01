@@ -1,186 +1,193 @@
 <div align="center">
 
-<br/>
+# ⚡ CodeVector
 
-```
- ██████╗ ██████╗ ██████╗ ███████╗██╗   ██╗███████╗██╗  ██╗████████╗ ██████╗ ██████╗
-██╔════╝██╔═══██╗██╔══██╗██╔════╝██║   ██║██╔════╝██║ ██╔╝╚══██╔══╝██╔═══██╗██╔══██╗
-██║     ██║   ██║██║  ██║█████╗  ██║   ██║█████╗  █████╔╝    ██║   ██║   ██║██████╔╝
-██║     ██║   ██║██║  ██║██╔══╝  ╚██╗ ██╔╝██╔══╝  ██╔═██╗    ██║   ██║   ██║██╔══██╗
-╚██████╗╚██████╔╝██████╔╝███████╗ ╚████╔╝ ███████╗██║  ██╗   ██║   ╚██████╔╝██║  ██║
- ╚═════╝ ╚═════╝ ╚═════╝ ╚══════╝  ╚═══╝  ╚══════╝╚═╝  ╚═╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝
-```
+### Practise DSA. Track progress. Get AI feedback.
 
-**Master DSA. Ace Interviews. Ship Code.**
+A full-stack coding practice platform with 2,913 problems, an in-browser editor and Gemini-powered code review.
 
-*An immersive, AI-powered platform for competitive programmers and interview candidates.*
+![Node](https://img.shields.io/badge/Node.js-20.19+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Express](https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
 
-<br/>
-
-![Node.js](https://img.shields.io/badge/Node.js-v18+-339933?style=for-the-badge&logo=node.js&logoColor=white)
-![React](https://img.shields.io/badge/React-Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
-![Google Gemini](https://img.shields.io/badge/AI-Gemini_2.0-4285F4?style=for-the-badge&logo=google&logoColor=white)
-![License](https://img.shields.io/badge/License-ISC-a78bfa?style=for-the-badge)
-
-<br/>
+[Features](#-features) · [Quick start](#-quick-start) · [Structure](#%EF%B8%8F-project-structure) · [API](#-api) · [Limitations](#%EF%B8%8F-known-limitations)
 
 </div>
 
 ---
 
-## ⚡ What is CodeVektor?
+## ✨ Features
 
-CodeVektor is a full-stack DSA and interview prep platform that combines a real-time code judge, AI-powered code review, and deep progress analytics — all wrapped in a dark, glassmorphic UI driven by GSAP animations.
+| | Feature | What you get |
+|:-:|---|---|
+| 📚 | **DSA Tracker** | 2,913 problems (763 Easy · 1,464 Medium · 686 Hard) with topic filters, search and Solved / Revision status |
+| 💻 | **Code editor** | Monaco editor with a timer, sample test runs and submissions |
+| 🤖 | **AI code review** | Time and space complexity, improvements, edge cases and an interview-style explanation |
+| 📊 | **Dashboard** | Solved counts, activity heatmap, streak, top topics, today's focus and recent activity |
+| 📝 | **Notes** | Your accepted solutions, plus personal notes and Excalidraw sketches saved in your browser |
+| 🎨 | **Whiteboard** | Sketch your approach beside the editor |
+| 🔐 | **Accounts** | Email and password or Google sign-in, with JWT in an httpOnly cookie |
 
-Whether you're grinding CodeVector-style problems, practicing mock interviews, or tracking your daily streak, CodeVektor gives you everything in one place.
+### Language support
 
----
-
-## 🔥 Features
-
-| Feature | Description |
+| Language | Status |
 |---|---|
-| 🧠 **AI Code Reviewer** | Instant analysis via Gemini 2.0 Flash — complexity, quality, and interview-style feedback |
-| ⚡ **Real-time Judge** | Isolated code execution across JS, Python, Java, C++ with hidden test case validation |
-| 📊 **Contribution Heatmap** | GitHub-style activity heatmap built live from submission history |
-| 🔥 **Streak Tracking** | Timezone-safe daily streak with live UI updates on every accepted solve |
-| 🎨 **Integrated Whiteboard** | Embedded Excalidraw for sketching logic before writing a single line of code |
-| 📝 **Revision Logger** | Tag problems for review, track notes, and resurface weak topics |
-| 🏆 **Dashboard Analytics** | Solve time, active coding time, difficulty breakdown, and rank progression |
-| 🌑 **Immersive UI** | GSAP-animated dark theme with glassmorphism and glowing accents |
+| JavaScript | ✅ Supported |
+| Python | ✅ Supported (needs the `python` command on the server) |
+| C++ | 🚧 In progress |
+| Java | 🚧 In progress |
 
 ---
 
-## 🛠️ Tech Stack
+## 🧱 How it works
 
-**Frontend**
-
-![React](https://img.shields.io/badge/React.js-Vite-61DAFB?style=flat-square&logo=react)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white)
-![GSAP](https://img.shields.io/badge/GSAP-Animations-88CE02?style=flat-square)
-![Excalidraw](https://img.shields.io/badge/Excalidraw-Whiteboard-6965DB?style=flat-square)
-![Recharts](https://img.shields.io/badge/Recharts-Analytics-FF6384?style=flat-square)
-
-**Backend**
-
-![Node](https://img.shields.io/badge/Node.js-Express-339933?style=flat-square&logo=node.js)
-![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?style=flat-square&logo=mongodb)
-![JWT](https://img.shields.io/badge/Auth-JWT-000000?style=flat-square&logo=jsonwebtokens)
+```mermaid
+flowchart LR
+    A[React + Vite] -->|REST + cookie| B[Express API]
+    B --> C[(MongoDB)]
+    B --> D[Question bank<br/>JSON files]
+    B --> E[Code runner<br/>Node / Python]
+    B --> F[Gemini API]
+```
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Quick start
 
-### Prerequisites
+### You need
 
-- Node.js **v18+**
-- MongoDB (local or Atlas)
-- Google Gemini API Key → [Get one here](https://makersuite.google.com/app/apikey)
+- Node.js **20.19+** or **22.12+**
+- Python 3, available as `python`
+- A MongoDB database (local or Atlas)
+- A [Gemini API key](https://aistudio.google.com/app/apikey) for AI review
+- A Google OAuth client ID for Google sign-in (optional)
 
-### 1 · Clone
-
-```bash
-git clone https://github.com/rajjj108/codevektor.git
-cd codevektor
-```
-
-### 2 · Install Dependencies
+### 1. Clone and install
 
 ```bash
-# Backend
-cd server && npm install
-
-# Frontend
-cd ../client && npm install
+git clone https://github.com/Rajjj108/CodeVector.git
+cd CodeVector
+npm install
+cd client
+npm install
+cd ..
 ```
 
-### 3 · Configure Environment
+### 2. Configure
 
-**`server/.env`**
+<details open>
+<summary><b>server/.env</b></summary>
+
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
+JWT_SECRET=a_long_random_string
 GEMINI_API_KEY=your_gemini_api_key
-
-# Optional — Redis job queue
-REDIS_URL=redis://localhost:6379
+GOOGLE_CLIENT_ID=your_google_client_id
+# NODE_ENV=production   (set this when deployed)
 ```
 
-**`client/.env`**
+</details>
+
+<details open>
+<summary><b>client/.env</b></summary>
+
 ```env
-VITE_API_URL=http://localhost:5000/api
+# No /api at the end
+VITE_API_URL=http://localhost:5000
 ```
 
-### 4 · Run
+</details>
+
+> For Google sign-in with your own project, also replace the client ID in `client/src/main.jsx`.
+> When deploying, add your frontend's address to the CORS list in `server/server.js`.
+
+### 3. Run
+
+Run these from the project's top folder, in two terminals.
 
 ```bash
-# Terminal 1 — Backend + Judge Worker
-cd server && npm run dev
-
-# Terminal 2 — Frontend
-cd client && npm run dev
+# Terminal 1: backend
+npm run dev
 ```
 
-> App runs at **http://localhost:5173**
+```bash
+# Terminal 2: frontend
+cd client
+npm run dev
+```
+
+Open **http://localhost:5173**
 
 ---
 
-## 🗂️ Project Structure
+## 🗂️ Project structure
 
-```
-CodeVektor/
-├── client/                    # React + Vite frontend
+```text
+CodeVector/
+├── client/                 React + Vite frontend
 │   └── src/
-│       ├── api/               # Axios config & endpoint definitions
-│       ├── components/        # Dashboard, Editor, AI Review, Heatmap…
-│       ├── pages/             # Route-level views
-│       └── utils/             # Auth helpers, formatters
-│
-├── server/                    # Express backend
-│   ├── controllers/           # Submissions, Auth, Dashboard, AI
-│   ├── models/                # Mongoose schemas
-│   ├── routes/                # Express routers
-│   ├── utils/                 # Streak helpers, Gemini fallback logic
-│   ├── server.js              # Entry point
-│   └── judgeWorker.js         # Background code runner
-│
-└── README.md
+│       ├── pages/          Landing, Login, Signup, Dashboard, DsaTracker, CodeEditor, Notes
+│       ├── components/     Dashboard, editor, tracker and layout components
+│       ├── context/        Authentication state
+│       ├── hooks/          Responsive helpers
+│       └── api/            API helpers
+├── server/                 Express backend
+│   ├── controllers/        Request logic, including the code judge
+│   ├── routes/             API routes
+│   ├── models/             Mongoose schemas
+│   ├── middleware/         Auth and rate limiting
+│   ├── judge/              Command runner
+│   ├── utils/              Gemini and search
+│   ├── scripts/            Question bank build tools
+│   ├── data/question-bank/ Problems and indexes
+│   └── server.js           Entry point
+└── package.json            Backend dependencies and scripts
 ```
 
 ---
 
-## 🛡️ Security Notes
+## 🔌 API
 
-- Never commit `.env` files — add them to `.gitignore` before your first push
-- All code execution runs in **isolated Docker sandboxes** — no host access
-- JWT tokens are short-lived; refresh logic is handled client-side
+| Route | Purpose | Login |
+|---|---|:-:|
+| `/api/auth/*` | Sign up, log in, Google, log out, current user | Partly |
+| `/api/questions`, `/api/search`, `/api/meta/topics` | Browse and search problems | No |
+| `/api/code/run` | Run sample tests | Yes |
+| `/api/submissions/*` | Submit and list solutions | Yes |
+| `/api/progress/*` | Problem status | Yes |
+| `/api/dashboard/*`, `/api/analytics/heatmap` | Dashboard data | Yes |
+| `/api/ai/analyze` | AI code review | Yes |
+
+---
+
+## ⚠️ Known limitations
+
+- **Code execution is not sandboxed.** Submitted code runs directly on the server. Do not host this for untrusted users without adding isolation.
+- Submissions are currently checked against the sample cases only.
+- C++ and Java do not yet run the provided starter code.
+- Streak days follow the server's time zone.
+- Personal notes stay in one browser and are not synced.
 
 ---
 
 ## 🤝 Contributing
 
-Pull requests are welcome. For major changes, open an issue first to discuss what you'd like to change.
-
-1. Fork the repo
-2. Create your branch: `git checkout -b feat/your-feature`
-3. Commit: `git commit -m 'feat: add your feature'`
-4. Push: `git push origin feat/your-feature`
-5. Open a Pull Request
-
----
+1. Fork the repository
+2. Create a branch: `git checkout -b feat/your-feature`
+3. Commit and push
+4. Open a pull request
 
 ## 📄 License
 
-[ISC](https://choosealicense.com/licenses/isc/) © CodeVektor
-
----
+ISC, as declared in `package.json`.
 
 <div align="center">
 
-Built with 🔥 by developers who know the grind.
+**Built by Mayank Raj**
 
-*If this helped you land an offer, drop a ⭐*
+⭐ Star the repo if it helps your preparation
 
 </div>

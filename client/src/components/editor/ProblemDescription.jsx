@@ -1,5 +1,5 @@
 import gsap from "gsap";
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTypewriter } from "../layout/TypewriterContext";
 
 const DIFF_CONFIG = {
